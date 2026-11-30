@@ -6,20 +6,30 @@ export class ExhaustedError extends Error {
 }
 
 /**
- * Calls `generate` until it has `count` distinct values. Gives up after `maxMisses` collisions in a
- * row, which only happens when the options leave too small a space (e.g. a fixed value).
+ * Calls `generate` until it has `count` values with distinct keys (the value itself by default).
+ * Gives up after `maxMisses` collisions in a row, which only happens when the options leave too
+ * small a space (e.g. a fixed value).
  */
-export function unique<T>(generate: () => T, count: number, maxMisses = 1000): T[] {
-  const seen = new Set<T>();
+export function unique<T>(
+  generate: () => T,
+  count: number,
+  opts: { key?: (value: T) => unknown; maxMisses?: number } = {},
+): T[] {
+  const key = opts.key ?? ((v: T) => v);
+  const maxMisses = opts.maxMisses ?? 1000;
+  const seen = new Set<unknown>();
+  const values: T[] = [];
   let misses = 0;
-  while (seen.size < count) {
+  while (values.length < count) {
     const value = generate();
-    if (seen.has(value)) {
-      if (++misses >= maxMisses) throw new ExhaustedError(count, seen.size);
+    const k = key(value);
+    if (seen.has(k)) {
+      if (++misses >= maxMisses) throw new ExhaustedError(count, values.length);
     } else {
-      seen.add(value);
+      seen.add(k);
+      values.push(value);
       misses = 0;
     }
   }
-  return [...seen];
+  return values;
 }

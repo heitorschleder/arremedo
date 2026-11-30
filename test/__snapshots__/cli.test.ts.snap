@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generation commands > keeps a person stable for a seed and a reference date 1`] = `
+"[
+  {
+    "name": "Carlos Moreira Silva",
+    "cpf": "72367071713",
+    "birthDate": "1978-07-26",
+    "email": "carlos.silva60@example.com",
+    "phone": "+55 28 94940-5865",
+    "address": {
+      "street": "Alameda do Rosário",
+      "number": "656",
+      "district": "Alto da Colina",
+      "city": "Vila Velha",
+      "uf": "ES",
+      "cep": "29720-661"
+    },
+    "pixKey": {
+      "type": "random",
+      "key": "51db67be-6b5f-4dc3-96b6-fa28be586bce"
+    }
+  }
+]
+"
+`;
