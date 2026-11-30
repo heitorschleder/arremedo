@@ -78,5 +78,5 @@ Pergunta de entrevista: *o que quebra no seu sistema com o CNPJ alfanumérico?* 
 ## 8. O que o dado não garante
 
 Dígito verificador válido não quer dizer que o documento não existe. Qualquer CPF válido pode ser de
-alguém, e o Brasil não reserva faixa fictícia de CPF nem de telefone. Por isso: e-mails só em domínios
+alguém, e não conhecemos faixa fictícia reservada de CPF nem de telefone. Por isso: e-mails só em domínios
 reservados (`example.com`), nomes combinados de listas comuns, e o README avisa que é dado para teste.

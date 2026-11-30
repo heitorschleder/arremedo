@@ -26,8 +26,8 @@ Option 2:
 - **Real place names.** Three real municipalities per state (one for the Federal District), so
   addresses read as Brazilian. The CEP agrees with the state, not with the city: per-city ranges are
   much larger tables and no validator we know checks them.
-- **No claim of non-existence.** The README states that a generated CPF or phone may exist. Brazil has
-  no reserved fictional ranges for either.
+- **No claim of non-existence.** The README states that a generated CPF or phone may exist. We know of
+  no reserved fictional range for either.
 
 ## Consequences
 
