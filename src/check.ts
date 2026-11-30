@@ -1,4 +1,4 @@
-import { ufForCep } from "./br/address.js";
+import { CEP_SHAPE, ufForCep } from "./br/address.js";
 import { BrCodeError, parseBrCode } from "./br/brcode.js";
 import { isValidCnpj } from "./br/cnpj.js";
 import { cpfUfs, isValidCpf } from "./br/cpf.js";
@@ -42,7 +42,7 @@ function checkCnpj(value: string): CheckResult {
 }
 
 function checkCep(value: string): CheckResult {
-  if (!/^\d{5}-?\d{3}$/.test(value)) return { type: "cep", valid: false, detail: "a CEP is 8 digits, 00000-000" };
+  if (!CEP_SHAPE.test(value)) return { type: "cep", valid: false, detail: "a CEP is 8 digits, 00000-000" };
   const uf = ufForCep(value);
   return uf ? { type: "cep", valid: true, detail: uf } : { type: "cep", valid: false, detail: "no state uses this prefix" };
 }
@@ -88,7 +88,7 @@ function guess(value: string): CheckType | undefined {
   const digits = value.replace(/\D/g, "");
   if (value.startsWith("000201")) return "pix-code";
   if (value.includes("@") || /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value)) return "pix-key";
-  if (/^\d{5}-?\d{3}$/.test(value)) return "cep";
+  if (CEP_SHAPE.test(value)) return "cep";
   if (/^[0-9A-Z]{14}$/.test(doc) && /^[\d.\-/\sA-Za-z]+$/.test(value)) return "cnpj";
   if (/^[+(]/.test(value)) return "phone";
   if (/^\d{11}$/.test(doc)) return isValidCpf(doc) || !isValidPhone(value) ? "cpf" : "phone";

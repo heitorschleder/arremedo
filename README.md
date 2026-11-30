@@ -95,7 +95,7 @@ Renata Pereira Moura,30289066948,1985-01-21,renata.moura75@example.com,+55 41 92
 | `address` | street, number, complement, district, city, state, CEP | `--uf` |
 | `phone` | `+55 DD 9NNNN-NNNN` | `--uf` or `--ddd N`, `--landline` |
 | `pix-key` | key as the Pix directory stores it | `--type cpf\|cnpj\|email\|phone\|random` (default `random`) |
-| `pix-code` | static Pix BR Code | `--key`, `--amount` (reais, `12.34` or `12,34`), `--name`, `--city`, `--txid` |
+| `pix-code` | static Pix BR Code | `--key` (must be a valid Pix key; default a random key), `--amount` (reais, `12.34` or `12,34`), `--name`, `--city`, `--txid` |
 | `person` | name, CPF, birth date, e-mail, phone, address, Pix key | `--uf`, `--masked`, `--date YYYY-MM-DD` (reference for ages) |
 | `company` | legal and trade name, CNPJ, e-mail, landline, address | `--uf`, `--alpha`, `--masked` |
 | `check <value>` | type and verdict; exit 0 valid, 1 invalid | `--as cpf\|cnpj\|cep\|phone\|pix-key\|pix-code` |
@@ -148,7 +148,7 @@ values worth having in a test suite now ([ADR 0003](docs/adr/0003-alphanumeric-c
 ## Tests
 
 ```bash
-npm test            # Vitest, 85 tests
+npm test            # Vitest, 91 tests
 npm run lint && npm run typecheck
 ```
 

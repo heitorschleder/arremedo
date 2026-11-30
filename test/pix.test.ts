@@ -86,3 +86,18 @@ describe("BR Code", () => {
     expect(() => buildBrCode({ key: KEY, name: "日本", city: "Recife" })).toThrow(BrCodeError);
   });
 });
+
+describe("BR Code keys", () => {
+  it("refuses a key with non-ASCII characters, whose length field would not match its bytes", () => {
+    expect(() => buildBrCode({ key: "joão@example.com", name: "Ana", city: "Recife" })).toThrow(BrCodeError);
+  });
+
+  it("refuses a key that is not a Pix key", () => {
+    expect(() => buildBrCode({ key: "x", name: "Ana", city: "Recife" })).toThrow(new BrCodeError("key is not a CPF, CNPJ, e-mail, +55 phone or random (UUID) Pix key"));
+  });
+
+  it("rejects a parsed code carrying non-ASCII characters", () => {
+    const body = "00020126380014br.gov.bcb.pix0116joão@example.com52040000530398658" + "02BR5903ANA6006RECIFE62070503***6304";
+    expect(() => parseBrCode(body + crc16(body))).toThrow(BrCodeError);
+  });
+});

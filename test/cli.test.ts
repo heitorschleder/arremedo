@@ -147,3 +147,10 @@ describe("help", () => {
     expect(run("--help").out).toBe(out);
   });
 });
+
+describe("check: CEP masks", () => {
+  it.each(["01310 100", "01.310-100", "01310100"])("accepts %s", (cep) => {
+    expect(run("check", cep)).toMatchObject({ code: 0, out: "cep valid (SP)\n" });
+    expect(run("check", cep, "--as", "cep")).toMatchObject({ code: 0, out: "cep valid (SP)\n" });
+  });
+});

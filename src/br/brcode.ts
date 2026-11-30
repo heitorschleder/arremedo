@@ -1,4 +1,5 @@
 import { stripAccents } from "../names.js";
+import { detectPixKey } from "./pix.js";
 
 /** A static Pix BR Code (EMV merchant-presented QR payload), the "copy and paste" string. */
 export interface BrCodeFields {
@@ -20,6 +21,7 @@ const PIX_GUI = "br.gov.bcb.pix";
 const NAME_MAX = 25;
 const CITY_MAX = 15;
 const TXID = /^[A-Za-z0-9]{1,25}$/;
+const PRINTABLE_ASCII = /^[\x20-\x7E]+$/;
 
 /** CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF), as four upper-case hex digits. */
 export function crc16(payload: string): string {
@@ -53,6 +55,9 @@ function formatAmount(minor: number): string {
 export function buildBrCode(o: { key: string; name: string; city: string; amountMinor?: number; txid?: string }): string {
   const key = o.key.trim();
   if (key === "") throw new BrCodeError("key is empty");
+  // Field lengths count characters while readers count bytes; only ASCII keeps the two equal.
+  if (!PRINTABLE_ASCII.test(key)) throw new BrCodeError("key must be printable ASCII");
+  if (!detectPixKey(key)) throw new BrCodeError("key is not a CPF, CNPJ, e-mail, +55 phone or random (UUID) Pix key");
   const txid = o.txid ?? "***";
   if (txid !== "***" && !TXID.test(txid)) throw new BrCodeError("txid must be 1 to 25 letters or digits");
   const body =
@@ -86,6 +91,7 @@ function readTlv(text: string): Map<string, string> {
 
 export function parseBrCode(payload: string): BrCodeFields {
   const code = payload.trim();
+  if (!PRINTABLE_ASCII.test(code)) throw new BrCodeError("a BR Code holds printable ASCII only");
   if (code.length < 8 || code.slice(-8, -4) !== "6304") throw new BrCodeError("missing CRC field");
   if (crc16(code.slice(0, -4)) !== code.slice(-4).toUpperCase()) throw new BrCodeError("CRC mismatch");
   const fields = readTlv(code.slice(0, -8));

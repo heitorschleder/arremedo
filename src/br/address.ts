@@ -41,10 +41,13 @@ export function generateAddress(random: Random, opts: { uf?: Uf } = {}): Address
   return address;
 }
 
+/** 8 digits, optionally written 00000-000, 00.000-000 or 00000 000. */
+export const CEP_SHAPE = /^\d{2}\.?\d{3}[-\s]?\d{3}$/;
+
 /** The state a CEP belongs to, by its prefix; undefined for a malformed or unassigned CEP. */
 export function ufForCep(cep: string): Uf | undefined {
-  const digits = cep.trim();
-  if (!/^\d{5}-?\d{3}$/.test(digits)) return undefined;
+  if (!CEP_SHAPE.test(cep.trim())) return undefined;
+  const digits = cep.replace(/\D/g, "");
   const prefix = Number(digits.slice(0, 5));
   return REGIONS.find((r) => r.cep.some(([from, to]) => prefix >= from && prefix <= to))?.uf;
 }
